@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-871-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsic871",
+  "ontologySha256": "fc14e967e413283b2aa7543371549a55ab91649a1160cb5182af047d4facd4c8",
+  "ontologyMetadataSha256": "58300f5b30302317c172c4b53865a10a401dd34afe0b2b5fd63de4bffea7f404",
+  "sdkTreeSha256": "121ec7bf077405b55b6055edbbe0a8af7e2812873bad4a97065b794265aafe17",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "0f086cca875483764a248822c6c2ebf4c09db4b986fa8d20216fa5b9041d144e"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "a5b50ab3041fab64994fca0468599e5858f37765b3e73c74405540fe7867bf1a"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "6e336ee3c59b2854c59f3b829fc4ac5d25448a5026294e20a002c4d252d4584e"
+    },
+    {
+      "path": "sdk/ontology/actions/approveShiftProposal.ts",
+      "sha256": "ead223ea1d8c126a83e43b9a0af58ad624b094c6f544517114b9a5a5ac495cfc"
+    },
+    {
+      "path": "sdk/ontology/actions/coordinateSupplyRequest.ts",
+      "sha256": "790aa892351b9ba9f696df55093e91a7399de8c2897764e4ba7c1bcc492e8325"
+    },
+    {
+      "path": "sdk/ontology/actions/flagSafetyConcern.ts",
+      "sha256": "6cca1f8972befde791bbed2a41a235ff0ff490f0ace9cc2428237d3dfb7aa12d"
+    },
+    {
+      "path": "sdk/ontology/actions/logResidentObservation.ts",
+      "sha256": "d574e4abafb5a2a7b0ec752ab54ef682a17563514545ab6f0c76abab44586fc4"
+    },
+    {
+      "path": "sdk/ontology/actions/proposeStaffShift.ts",
+      "sha256": "ea82ba3189420c0e5ac520c6bb6a9d7b154254c3d46a1833966d87008ab1bb24"
+    },
+    {
+      "path": "sdk/ontology/actions/scheduleFamilyVisit.ts",
+      "sha256": "667ed4a4f6a2e7f9cb0a6e03f1356100775caec3df739570f85b1a3c2cc2e569"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "1710a10506adb9c12d97e318aa55d6cb0810b4ea818060f97ae4da5522648c60"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "e967edfdf9f160ae4956231495fc62c2225ccb9bdceb5796a1a4be151e43dcf4"
+    },
+    {
+      "path": "sdk/ontology/objects/DailyObservationLog.ts",
+      "sha256": "948eca722d13cff7cb910eaec1f580f894888dcc98797d512644a48dd4db9d72"
+    },
+    {
+      "path": "sdk/ontology/objects/FamilyVisitSchedule.ts",
+      "sha256": "10d8cb87716335e77c8d9c5b13a93c3b677aabd2f2982504666244c309979c8b"
+    },
+    {
+      "path": "sdk/ontology/objects/ResidentRecord.ts",
+      "sha256": "f5ca1cd4caa02838b38cacd264bc85943bee8d142f70612f4f5d8104c6a70ede"
+    },
+    {
+      "path": "sdk/ontology/objects/SafetyConcernFlag.ts",
+      "sha256": "4f3c8b03e05c1f34f15f4a17c35792fad2aea012448de8ae3da1920a0911eee0"
+    },
+    {
+      "path": "sdk/ontology/objects/ShiftProposal.ts",
+      "sha256": "3e87301582d682be43dae2a63b73202743f071ec951d34cb3194b69bfed4b076"
+    },
+    {
+      "path": "sdk/ontology/objects/SupplyRequest.ts",
+      "sha256": "5990bc3714515cb7bd55d6e4168398af647c86823e3e784cba58ec2b0d91a306"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}

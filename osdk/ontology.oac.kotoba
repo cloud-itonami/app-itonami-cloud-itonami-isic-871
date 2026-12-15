@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isic-871
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.residentialnursingcareops.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-871")
+  (:iri-base "https://itonami.cloud/ns/residential-nursing-care-ops#")
+
+  (class :residential-nursing-care-ops/ResidentRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:residential-nursing-care-ops/DomainGovernedArtifact])
+    (:primary-key :residential-nursing-care-ops/entityId)
+    (:required [:residential-nursing-care-ops/entityId :residential-nursing-care-ops/residentName :residential-nursing-care-ops/admissionDate :residential-nursing-care-ops/roomNumber :residential-nursing-care-ops/guardianContact :residential-nursing-care-ops/isActive])
+    (:invariant "No action within this scope may modify clinical records, prescribe medications, or alter care plans.")
+    (:meaning "Defines the boundary of coordination-only operations for a resident, explicitly excluding clinical assessments, medication administration, c"))
+
+  (class :residential-nursing-care-ops/DailyObservationLog
+    (:extends [:kotoba/Resource])
+    (:implements [:residential-nursing-care-ops/DomainGovernedArtifact])
+    (:primary-key :residential-nursing-care-ops/entityId)
+    (:required [:residential-nursing-care-ops/entityId :residential-nursing-care-ops/logDate :residential-nursing-care-ops/mealStatus :residential-nursing-care-ops/moodObservation :residential-nursing-care-ops/activityLevel :residential-nursing-care-ops/hygieneStatus :residential-nursing-care-ops/loggedByStaffId])
+    (:invariant "Every state transition on ShiftProposal, SupplyRequest, and SafetyConcernFlag must pass through a human approval gate.")
+    (:meaning "Enforces that all operational effects are proposals requiring human approval before execution. No direct actuation is permitted."))
+
+  (class :residential-nursing-care-ops/FamilyVisitSchedule
+    (:extends [:kotoba/Resource])
+    (:implements [:residential-nursing-care-ops/DomainGovernedArtifact])
+    (:primary-key :residential-nursing-care-ops/entityId)
+    (:required [:residential-nursing-care-ops/entityId :residential-nursing-care-ops/visitDate :residential-nursing-care-ops/visitorName :residential-nursing-care-ops/visitPurpose :residential-nursing-care-ops/isConfirmed :residential-nursing-care-ops/expectedDurationMinutes])
+    (:invariant "SafetyConcernFlag.isEscalated must always be true; no safety concern may be resolved without human intervention.")
+    (:meaning "Guarantees that all safety concerns are unconditionally escalated to human review regardless of severity level."))
+
+  (class :residential-nursing-care-ops/SupplyRequest
+    (:extends [:kotoba/Resource])
+    (:implements [:residential-nursing-care-ops/DomainGovernedArtifact])
+    (:primary-key :residential-nursing-care-ops/entityId)
+    (:required [:residential-nursing-care-ops/entityId :residential-nursing-care-ops/requestDate :residential-nursing-care-ops/supplyCategory :residential-nursing-care-ops/itemDescription :residential-nursing-care-ops/quantity :residential-nursing-care-ops/isFulfilled :residential-nursing-care-ops/requestedByStaffId])
+    (:invariant "SupplyRequest.supplyCategory must match one of: linens, mobility-aid, food, incontinence-supplies. Pharmaceutical and clinical categories ar")
+    (:meaning "Enforces that supply requests are limited to non-medication consumables only (linens, mobility aids, food, incontinence supplies)."))
+
+  (class :residential-nursing-care-ops/ShiftProposal
+    (:extends [:kotoba/Resource])
+    (:implements [:residential-nursing-care-ops/DomainGovernedArtifact])
+    (:primary-key :residential-nursing-care-ops/entityId)
+    (:required [:residential-nursing-care-ops/entityId :residential-nursing-care-ops/proposedStartDate :residential-nursing-care-ops/proposedEndDate :residential-nursing-care-ops/proposedStaffId :residential-nursing-care-ops/shiftRole :residential-nursing-care-ops/isApproved :residential-nursing-care-ops/approvalTimestamp])
+    (:invariant "DailyObservationLog fields must only capture observable facts (meal, mood, activity, hygiene) with no diagnostic or treatment implications.")
+    (:meaning "Ensures daily observation logs remain descriptive and routine, never constituting clinical or nursing assessments."))
+
+  (class :residential-nursing-care-ops/SafetyConcernFlag
+    (:extends [:kotoba/Resource])
+    (:implements [:residential-nursing-care-ops/DomainGovernedArtifact])
+    (:primary-key :residential-nursing-care-ops/entityId)
+    (:required [:residential-nursing-care-ops/entityId :residential-nursing-care-ops/flaggedAt :residential-nursing-care-ops/concernType :residential-nursing-care-ops/description :residential-nursing-care-ops/severityLevel :residential-nursing-care-ops/isEscalated :residential-nursing-care-ops/escalatedToStaffId])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "Safety incident or wellbeing concern flag (falls, wellbeing concerns). Always escalates to human review; no automated resolution."))
+
+  (relation :residential-nursing-care-ops/residentObservationLog
+    (:from :residential-nursing-care-ops/ResidentRecord)
+    (:to :residential-nursing-care-ops/DailyObservationLog)
+    (:foreign-key :residential-nursing-care-ops/entityId))
+
+  (relation :residential-nursing-care-ops/residentVisitSchedule
+    (:from :residential-nursing-care-ops/ResidentRecord)
+    (:to :residential-nursing-care-ops/FamilyVisitSchedule)
+    (:foreign-key :residential-nursing-care-ops/entityId))
+
+  (relation :residential-nursing-care-ops/residentSupplyRequest
+    (:from :residential-nursing-care-ops/ResidentRecord)
+    (:to :residential-nursing-care-ops/SupplyRequest)
+    (:foreign-key :residential-nursing-care-ops/entityId))
+
+  (relation :residential-nursing-care-ops/residentSafetyConcern
+    (:from :residential-nursing-care-ops/ResidentRecord)
+    (:to :residential-nursing-care-ops/SafetyConcernFlag)
+    (:foreign-key :residential-nursing-care-ops/entityId))
+
+  (relation :residential-nursing-care-ops/shiftProposalStaff
+    (:from :residential-nursing-care-ops/ShiftProposal)
+    (:to :residential-nursing-care-ops/SafetyConcernFlag)
+    (:foreign-key :residential-nursing-care-ops/entityId))
+
+  (action :residential-nursing-care-ops/log-resident-observation
+    (:target :residential-nursing-care-ops/DailyObservationLog)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new routine daily observation log entry for a resident covering meals, mood, activity, and hygiene. Strictly non-clinical."))
+
+  (action :residential-nursing-care-ops/schedule-family-visit
+    (:target :residential-nursing-care-ops/FamilyVisitSchedule)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Proposes a new family or guardian visit schedule for a resident. Coordination only; no clinical decisions."))
+
+  (action :residential-nursing-care-ops/coordinate-supply-request
+    (:target :residential-nursing-care-ops/SupplyRequest)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Initiates a non-medication consumable supply request. Validates that no pharmaceuticals, medical devices, or clinical supplies are included."))
+
+  (action :residential-nursing-care-ops/propose-staff-shift
+    (:target :residential-nursing-care-ops/ShiftProposal)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a shift proposal for human supervisor review. Proposal-only; finalization is performed by human shift supervisors."))
+
+  (action :residential-nursing-care-ops/flag-safety-concern
+    (:target :residential-nursing-care-ops/SafetyConcernFlag)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Flags a safety incident or wellbeing concern. Always escalates to human review; no automated resolution is permitted."))
+
+  (action :residential-nursing-care-ops/approve-shift-proposal
+    (:target :residential-nursing-care-ops/ShiftProposal)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks a shift proposal as approved by a human shift supervisor. Only human actors may execute this action."))
+
+)
